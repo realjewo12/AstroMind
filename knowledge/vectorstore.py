@@ -48,7 +48,11 @@ class _ChromaEFAdapter(Embeddings):
         self._ef = DefaultEmbeddingFunction()  # type: ignore[assignment]
 
     def embed_documents(self, texts: List[str]) -> List[List[float]]:
-        return [list(v) for v in self._ef(texts)]  # type: ignore[misc]
+        # Small groups keep the memory use low enough for a free host
+        vectors: List[List[float]] = []
+        for start in range(0, len(texts), 4):
+            vectors.extend(list(v) for v in self._ef(texts[start:start + 4]))  # type: ignore[misc]
+        return vectors
 
     def embed_query(self, text: str) -> List[float]:
         return list(self._ef([text])[0])  # type: ignore[misc]

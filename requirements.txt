@@ -12,6 +12,10 @@ ibm-watsonx-ai==1.0.10
 # ── Document Processing (Docling + RAG) ───────────────────
 pymupdf
 chromadb==0.5.3
+# chromadb 0.5.3 does not work with tokenizers 1.x
+tokenizers<1
+# Newer SQLite for hosts whose system version is too old for chromadb
+pysqlite3-binary; sys_platform == "linux" and platform_machine == "x86_64"
 
 # ── Data Validation ───────────────────────────────────────
 pydantic==2.7.1

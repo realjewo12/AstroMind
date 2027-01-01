@@ -72,24 +72,23 @@ git clone https://github.com/realjewo12/AstroMind.git
 cd AstroMind
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt "tokenizers<1"
+pip install -r requirements.txt
 ```
 
-`"tokenizers<1"` is needed because the pinned ChromaDB version does not work with tokenizers 1.x.
+### 2. NASA documents
 
-### 2. Add the NASA documents
+The PDFs are **not included** in this repository. If `knowledge/docs/` has no PDF, the app
+downloads two public NASA documents at the first start:
 
-The PDFs are **not included** in this repository. Download them and place them in
-`knowledge/docs/`:
-
-- [NASA-STD-3001, Volume 2](https://www.nasa.gov/reference/NASA-std-3001v2/), the human
-  factors, habitability and environmental health standard
 - [Human Research Program Integrated Research Plan](https://www.nasa.gov/wp-content/uploads/2015/06/human_research_program_integrated_research_plan.pdf)
   (2015 version)
+- [Evidence Report: Risk of Adverse Cognitive or Behavioral Conditions and Psychiatric Disorders](https://ntrs.nasa.gov/citations/20160004365)
+  (2016)
 
-Every PDF in that folder is indexed. The original index also had a short document from NASA's
-Human Factors and Behavioral Performance element, so your number of chunks will differ. To index
-new documents later, delete `data/chroma/` and start the app again.
+To use other documents, such as
+[NASA-STD-3001, Volume 2](https://www.nasa.gov/reference/NASA-std-3001v2/), put the PDFs in that
+folder before starting: nothing is downloaded then. To index new documents later, delete
+`data/chroma/` and start the app again.
 
 ### 3. Configure
 
@@ -102,6 +101,8 @@ Copy `.env.example` to `.env` and fill in:
 | `WATSONX_URL` | your region's address, for example `https://eu-de.ml.cloud.ibm.com` |
 | `WATSONX_MODEL_ID` | `ibm/granite-4-h-small` |
 | `ASTROMIND_DB_KEY` | the key printed by the command below |
+| `PUBLIC_DEMO` | `false` on your computer, to save conversations. If it is missing, the app runs as a public demo: nothing is saved and messages are limited |
+| `DEMO_DAILY_LIMIT` | public demo only: messages per day for all visitors together (15 if missing) |
 
 ```bash
 python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
@@ -155,6 +156,8 @@ NOTES.md          development log: decisions, bugs and fixes
 ## AI assistance
  
 - **Code:** I wrote the code files. AI helped me test them and correct them when needed.
+- **Public demo mode:** AI wrote `knowledge/download.py` and the demo changes in `app.py`,
+  `ui/chat.py` and `knowledge/vectorstore.py` (notices, message limits, temporary storage).
 - **Written entirely by AI:** this README, `NOTES.md`, `requirements.txt`,
   `AstroMind-Sprint Planning.html` and `astromind-system-design-architecture-v2-0.html`.
 
