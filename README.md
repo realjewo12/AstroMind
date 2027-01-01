@@ -152,6 +152,12 @@ NOTES.md          development log: decisions, bugs and fixes
 - Conversations are saved but cannot be reopened in the chat page.
 - Risk keywords are a simple list and can miss or misread a message.
 
+## AI assistance
+ 
+- **Code:** I wrote the code files. AI helped me test them and correct them when needed.
+- **Written entirely by AI:** this README, `NOTES.md`, `requirements.txt`,
+  `AstroMind-Sprint Planning.html` and `astromind-system-design-architecture-v2-0.html`.
+
 ## Author
 
 Jeanne Grace Dibena Bwame, [github.com/realjewo12](https://github.com/realjewo12)
